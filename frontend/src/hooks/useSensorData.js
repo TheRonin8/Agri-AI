@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000';
-const API = `${BACKEND_URL}/api`;
+const BASE_URL = BACKEND_URL.startsWith('http') ? BACKEND_URL : `https://${BACKEND_URL}`;
+const API = `${BASE_URL}/api`;
 
 export const useSensorData = (refreshInterval = 5000) => {
   const [sensorData, setSensorData] = useState(null);
