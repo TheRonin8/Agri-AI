@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - agri_db_data:/app/backend/data
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+      args:
+        # REPLACE THIS WITH YOUR GODADDY SERVER PUBLIC IP OR DOMAIN NAME!
+        - REACT_APP_BACKEND_URL=http://your_godaddy_server_ip:8000
+    ports:
+      - "80:3000"
+    restart: always
+    depends_on:
+      - backend
+
+volumes:
+  agri_db_data:

@@ -1,0 +1,126 @@
+{
+  "theme": "Light",
+  "archetype": "Organic & Earthy",
+  "emotional_tone": "Grounded, reliable, scientific yet natural. Evokes the feeling of a modern, well-lit greenhouse.",
+  "colors": {
+    "background": {
+      "page": "#F9F8F6",
+      "card": "#FFFFFF",
+      "chat_ai": "#F0EFEA",
+      "chat_user": "#2D5A27"
+    },
+    "primary": {
+      "base": "#2D5A27",
+      "hover": "#22441D",
+      "foreground": "#FFFFFF"
+    },
+    "secondary": {
+      "base": "#8A9A86",
+      "hover": "#778573",
+      "foreground": "#1A1D1A"
+    },
+    "accent": {
+      "terracotta": "#D35400",
+      "ochre": "#C08A44",
+      "sky": "#7E9AA6"
+    },
+    "text": {
+      "primary": "#1A1D1A",
+      "secondary": "#5C625A",
+      "muted": "#8A9188"
+    },
+    "border": {
+      "default": "#E5E3DB",
+      "focus": "#2D5A27"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Cabinet Grotesk, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tighter font-medium text-[#1A1D1A]",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-medium text-[#1A1D1A]",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium text-[#1A1D1A]",
+      "h4": "text-lg sm:text-xl font-medium text-[#1A1D1A]",
+      "body": "text-base leading-relaxed text-[#5C625A]",
+      "small": "text-sm text-[#8A9188]",
+      "overline": "text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86]"
+    }
+  },
+  "spacing_and_layout": {
+    "container_padding": "p-6 sm:p-8 lg:p-12",
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "card_padding": "p-6",
+    "corners": "rounded-xl",
+    "alignment": "Optical alignment over geometrical. Left-align dense content and tables."
+  },
+  "components": {
+    "cards": {
+      "style": "Flat background (#FFFFFF), 1px solid border (#E5E3DB), no shadow by default.",
+      "hover": "Slight lift (-translate-y-1) and subtle shadow (shadow-sm), border darkens to #8A9A86."
+    },
+    "buttons": {
+      "primary": "bg-[#2D5A27] text-white hover:bg-[#22441D] transition-colors rounded-lg px-6 py-2.5 font-medium",
+      "secondary": "bg-[#F0EFEA] text-[#1A1D1A] hover:bg-[#E5E3DB] transition-colors rounded-lg px-6 py-2.5 font-medium",
+      "ghost": "hover:bg-[#F0EFEA] text-[#5C625A] hover:text-[#1A1D1A] transition-colors rounded-lg px-4 py-2"
+    },
+    "inputs": {
+      "style": "bg-[#FFFFFF] border border-[#E5E3DB] rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-[#8A9A86]/30 focus:border-[#2D5A27] outline-none transition-all"
+    },
+    "chat_bubbles": {
+      "ai": "bg-[#F0EFEA] border border-[#E5E3DB] text-[#1A1D1A] rounded-2xl rounded-tl-sm p-4",
+      "user": "bg-[#2D5A27] text-[#FFFFFF] rounded-2xl rounded-tr-sm p-4"
+    },
+    "badges": {
+      "healthy": "bg-[#8A9A86]/20 text-[#2D5A27] px-2.5 py-0.5 rounded-full text-xs font-medium border border-[#8A9A86]/30",
+      "warning": "bg-[#C08A44]/20 text-[#C08A44] px-2.5 py-0.5 rounded-full text-xs font-medium border border-[#C08A44]/30",
+      "alert": "bg-[#D35400]/20 text-[#D35400] px-2.5 py-0.5 rounded-full text-xs font-medium border border-[#D35400]/30"
+    }
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-out",
+    "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+    "stagger": "Use delay-[index*100ms] for lists and grid items."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://static.prod-images.emergentagent.com/jobs/da4e975c-9df9-44d8-bda1-9c1458732cb8/images/e0e11fd77f087f91155274c9b045e08e432bc70497034dd39a1db59d2e6dd8d7.png",
+        "description": "Abstract earthy gradient background. Use as a subtle backdrop for the main login/landing page or settings header.",
+        "placement": "bg-cover bg-center opacity-80"
+      },
+      {
+        "category": "predict_hero_icon",
+        "url": "https://static.prod-images.emergentagent.com/jobs/da4e975c-9df9-44d8-bda1-9c1458732cb8/images/d7f91cbbaaf9347e123ff478b1f5d717c5030af638510fbbf7b765507582722b.png",
+        "description": "3D glowing plant seedling in a glass beaker with digital sensor overlays. Use as a visual anchor on the Manual Prediction page.",
+        "placement": "max-w-[300px] mx-auto mix-blend-multiply"
+      },
+      {
+        "category": "dashboard_header_image",
+        "url": "https://images.unsplash.com/photo-1570033605458-4c432647d8bd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwzfHxhZ3JpY3VsdHVyZSUyMGZhcm0lMjBhZXJpYWx8ZW58MHx8fHwxNzc0NDY4ODM3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Aerial view of a farm field. Can be used as a top banner for the history/logs table or user profile area.",
+        "placement": "h-48 w-full object-cover"
+      }
+    ]
+  },
+  "icons": {
+    "library": "lucide-react",
+    "stroke_width": 1.5,
+    "size": "w-5 h-5",
+    "color": "currentColor"
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the 'Organic & Earthy' palette. Do NOT introduce standard 'tech blues' or generic dashboard greys.",
+    "Use Manrope for all body text and Cabinet Grotesk for all headings. The contrast between the organic curves of Manrope and the structured geometric forms of Cabinet Grotesk gives the app its signature feel.",
+    "For the dashboard cards (live sensors), use the 'Grid Borders / Technical Look' variant from E1's rules. Cards should be flat, border-collapse style or have exactly 1px border (#E5E3DB) with no drop shadow. Let the data breathe with generous padding (p-6).",
+    "The Chat UI should feel tactile but not childish. The AI bot should have a subtle earthy background (#F0EFEA) and the user messages should be Forest Green (#2D5A27) with white text.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Never use pure black or pure gray. Always tint neutrals towards the #F9F8F6 (warm sand) base.",
+    "When plotting data charts for history, use the secondary and accent colors (#8A9A86, #D35400, #C08A44, #7E9AA6) for line/bar series. Do NOT use default recharts/chart.js colors.",
+    "Incorporate the provided URLs from the 'media' section. Do NOT use placeholder images."
+  ]
+}

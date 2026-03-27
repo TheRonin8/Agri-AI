@@ -1,0 +1,31 @@
+Step 1: Install Prerequisites
+Download and install Python (Check the box that says "Add Python to PATH" during installation).
+Download and install Node.js (This automatically installs npm).
+Step 2: Transfer the Code
+Copy the entire Agri-report-updated-main folder from your current machine to your new laptop (via USB drive, Google Drive, or Github).
+
+Step 3: Start the Backend Server
+Open your terminal (Command Prompt or PowerShell), navigate into the backend folder, and run these commands one by one:
+
+bash
+# 1. Create a virtual environment
+python -m venv venv
+# 2. Activate it 
+# (If on Windows):
+.\venv\Scripts\activate
+# (If on Mac/Linux, use: source venv/bin/activate)
+# 3. Install all the python dependencies 
+pip install -r requirements.txt
+# 4. Start the backend server
+uvicorn server:app --host 0.0.0.0 --port 8000
+(Leave this terminal window open running in the background).
+
+Step 4: Start the Frontend UI
+Open a new separate terminal window, navigate into the frontend folder, and run:
+
+bash
+# 1. Install all the React packages
+npm install
+# 2. Start the website
+npm start
+That’s it! Your browser will automatically open to http://localhost:3000 and the application will perfectly connect to the API, live dashboard, and Gemini ML models just like it does now.
