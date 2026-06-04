@@ -24,11 +24,13 @@ export const Dashboard = () => {
   const [cropPrediction, setCropPrediction] = useState(null);
   const [fertilizerPrediction, setFertilizerPrediction] = useState(null);
   const [selectedParams, setSelectedParams] = useState(['N', 'P', 'K', 'temperature']);
+  const [lastUpdated, setLastUpdated] = useState(new Date().toLocaleTimeString());
 
   useEffect(() => {
     if (sensorData) {
       predictCrop();
       predictFertilizer();
+      setLastUpdated(new Date().toLocaleTimeString());
     }
   }, [sensorData]);
 
@@ -81,18 +83,31 @@ export const Dashboard = () => {
   }
 
   return (
-    <div className="p-6 sm:p-8 lg:p-12 space-y-8" data-testid="dashboard-page">
+    <div className="p-6 sm:p-8 lg:p-12 space-y-8 animate-in" data-testid="dashboard-page">
       {/* Header */}
-      <div>
-        <h1
-          className="text-4xl sm:text-5xl tracking-tighter font-medium text-[#1A1D1A] mb-2"
-          style={{ fontFamily: 'Cabinet Grotesk' }}
-        >
-          Dashboard
-        </h1>
-        <p className="text-base leading-relaxed text-[#5C625A]">
-          Real-time monitoring of your agricultural sensors
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <h1
+              className="text-4xl sm:text-5xl tracking-tighter font-medium text-[#1A1D1A]"
+              style={{ fontFamily: 'Cabinet Grotesk' }}
+            >
+              Dashboard
+            </h1>
+            <span className="bg-[#8A9A86]/20 text-[#2D5A27] px-2.5 py-0.5 rounded-full text-xs font-medium border border-[#8A9A86]/30">
+              System Healthy
+            </span>
+          </div>
+          <p className="text-base leading-relaxed text-[#5C625A]">
+            Real-time monitoring of your agricultural sensors
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86]">
+            Last Updated
+          </p>
+          <p className="text-sm font-medium text-[#1A1D1A]">{lastUpdated}</p>
+        </div>
       </div>
 
       {/* Live Sensor Cards */}

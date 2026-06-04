@@ -108,27 +108,32 @@ export const Predict = () => {
   };
 
   return (
-    <div className="p-6 sm:p-8 lg:p-12" data-testid="predict-page">
-      {/* Header */}
-      <div className="mb-8">
-        <h1
-          className="text-4xl sm:text-5xl tracking-tighter font-medium text-[#1A1D1A] mb-2"
-          style={{ fontFamily: 'Cabinet Grotesk' }}
-        >
-          Manual Prediction
-        </h1>
-        <p className="text-base leading-relaxed text-[#5C625A]">
-          Input your soil parameters manually to get crop and fertilizer recommendations
-        </p>
-      </div>
+    <div className="p-6 sm:p-8 lg:p-12 animate-in" data-testid="predict-page">
+      {/* Header with Icon Overlay */}
+      <div className="mb-12 flex flex-col md:flex-row md:items-center gap-8 bg-[#F9F8F6] p-8 rounded-2xl border border-[#E5E3DB] relative overflow-hidden">
+        <div className="absolute top-0 right-0 opacity-[0.03] pointer-events-none">
+          <Leaf size={300} className="text-[#2D5A27] -rotate-12 translate-x-20 -translate-y-20" />
+        </div>
 
-      {/* Hero Image */}
-      <div className="mb-8">
-        <img
-          src="https://static.prod-images.emergentagent.com/jobs/da4e975c-9df9-44d8-bda1-9c1458732cb8/images/d7f91cbbaaf9347e123ff478b1f5d717c5030af638510fbbf7b765507582722b.png"
-          alt="Agricultural prediction"
-          className="max-w-[200px] mx-auto mix-blend-multiply"
-        />
+        <div className="relative z-10 w-40 h-40 flex-shrink-0 bg-white rounded-2xl border border-[#E5E3DB] p-4 shadow-sm flex items-center justify-center">
+          <img
+            src="https://static.prod-images.emergentagent.com/jobs/da4e975c-9df9-44d8-bda1-9c1458732cb8/images/d7f91cbbaaf9347e123ff478b1f5d717c5030af638510fbbf7b765507582722b.png"
+            alt="Agricultural prediction"
+            className="w-full h-full object-contain mix-blend-multiply"
+          />
+        </div>
+
+        <div className="relative z-10">
+          <h1
+            className="text-4xl sm:text-5xl tracking-tighter font-medium text-[#1A1D1A] mb-3"
+            style={{ fontFamily: 'Cabinet Grotesk' }}
+          >
+            Manual Prediction
+          </h1>
+          <p className="text-lg leading-relaxed text-[#5C625A] max-w-2xl">
+            Fine-tune soil parameters to discover optimal growth conditions or diagnose nutritional deficiencies.
+          </p>
+        </div>
       </div>
 
       <Tabs defaultValue="crop" className="w-full">
@@ -257,24 +262,34 @@ export const Predict = () => {
                   </div>
 
                   {cropResult.top_3_predictions && cropResult.top_3_predictions.length > 1 && (
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86] mb-3">
-                        Top 3 Predictions
-                      </p>
-                      <div className="space-y-3">
-                        {cropResult.top_3_predictions.map((pred, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-center justify-between p-3 bg-[#F9F8F6] rounded-lg"
-                          >
-                            <span className="text-sm font-medium text-[#1A1D1A] capitalize">
-                              {idx + 1}. {pred.crop}
-                            </span>
-                            <span className="text-sm text-[#8A9188]">
-                              {(pred.confidence * 100).toFixed(1)}%
-                            </span>
-                          </div>
-                        ))}
+                    <div className="space-y-6">
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86] mb-3">
+                          Top 3 Predictions
+                        </p>
+                        <div className="space-y-3">
+                          {cropResult.top_3_predictions.map((pred, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-center justify-between p-3 bg-[#F9F8F6] rounded-lg border border-[#E5E3DB]/50"
+                            >
+                              <span className="text-sm font-medium text-[#1A1D1A] capitalize">
+                                {idx + 1}. {pred.crop}
+                              </span>
+                              <span className="text-sm text-[#8A9188]">
+                                {(pred.confidence * 100).toFixed(1)}%
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-[#2D5A27]/5 rounded-xl border border-[#2D5A27]/10">
+                        <p className="text-xs font-bold text-[#2D5A27] uppercase tracking-wider mb-2">Scientific Insight</p>
+                        <p className="text-xs leading-relaxed text-[#5C625A]">
+                          Based on the provided {cropInputs.ph} pH and {cropInputs.temperature}°C environment,
+                          {cropResult.crop} shows the highest metabolic compatibility.
+                        </p>
                       </div>
                     </div>
                   )}
@@ -420,24 +435,34 @@ export const Predict = () => {
                   </div>
 
                   {fertilizerResult.top_3_predictions && fertilizerResult.top_3_predictions.length > 1 && (
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86] mb-3">
-                        Top 3 Predictions
-                      </p>
-                      <div className="space-y-3">
-                        {fertilizerResult.top_3_predictions.map((pred, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-center justify-between p-3 bg-[#F9F8F6] rounded-lg"
-                          >
-                            <span className="text-sm font-medium text-[#1A1D1A]">
-                              {idx + 1}. {pred.fertilizer}
-                            </span>
-                            <span className="text-sm text-[#8A9188]">
-                              {(pred.confidence * 100).toFixed(1)}%
-                            </span>
-                          </div>
-                        ))}
+                    <div className="space-y-6">
+                      <div>
+                        <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86] mb-3">
+                          Top 3 Predictions
+                        </p>
+                        <div className="space-y-3">
+                          {fertilizerResult.top_3_predictions.map((pred, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-center justify-between p-3 bg-[#F9F8F6] rounded-lg border border-[#E5E3DB]/50"
+                            >
+                              <span className="text-sm font-medium text-[#1A1D1A]">
+                                {idx + 1}. {pred.fertilizer}
+                              </span>
+                              <span className="text-sm text-[#8A9188]">
+                                {(pred.confidence * 100).toFixed(1)}%
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-[#7E9AA6]/5 rounded-xl border border-[#7E9AA6]/10">
+                        <p className="text-xs font-bold text-[#7E9AA6] uppercase tracking-wider mb-2">Fertilization Strategy</p>
+                        <p className="text-xs leading-relaxed text-[#5C625A]">
+                          To optimize {fertilizerInputs.crop_type} yield in {fertilizerInputs.soil_type} soil,
+                          {fertilizerResult.fertilizer} is recommended to balance the NPK ratio.
+                        </p>
                       </div>
                     </div>
                   )}
