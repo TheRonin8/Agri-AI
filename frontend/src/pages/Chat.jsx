@@ -2,10 +2,11 @@ import { useState, useRef, useEffect } from 'react';
 import { ChatBubble } from '../components/ChatBubble';
 import { useChat } from '../hooks/useChat';
 import { useSensorData } from '../hooks/useSensorData';
-import { Send, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { Send, Loader2, CheckCircle, AlertCircle, ChevronDown, ChevronUp, Cpu } from 'lucide-react';
 
 export const Chat = () => {
   const [input, setInput] = useState('');
+  const [isSensorPanelOpen, setIsSensorPanelOpen] = useState(false);
   const { messages, loading, sendMessage } = useChat();
   const { sensorData } = useSensorData();
   const messagesEndRef = useRef(null);
@@ -104,21 +105,23 @@ export const Chat = () => {
                 Get instant agricultural advice powered by AI and real-time sensor data
               </p>
 
-              {/* Suggested Questions */}
-              <div className="space-y-3">
-                <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86] mb-4">
+              {/* Suggested Questions - Horizontal Scroll */}
+              <div className="mt-8">
+                <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#8A9A86] mb-6">
                   Suggested Questions
                 </p>
-                {suggestedQuestions.map((question, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleSuggestionClick(question)}
-                    className="w-full text-left bg-white border border-[#E5E3DB] rounded-lg px-4 py-3 hover:bg-[#F0EFEA] hover:border-[#8A9A86] transition-all"
-                    data-testid={`suggested-question-${idx}`}
-                  >
-                    <span className="text-sm text-[#5C625A]">{question}</span>
-                  </button>
-                ))}
+                <div className="flex gap-4 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+                  {suggestedQuestions.map((question, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => handleSuggestionClick(question)}
+                      className="flex-shrink-0 w-64 text-left bg-white border border-[#E5E3DB] rounded-xl p-5 hover:bg-[#F0EFEA] hover:border-[#8A9A86] transition-all hover:shadow-sm"
+                      data-testid={`suggested-question-${idx}`}
+                    >
+                      <span className="text-sm leading-relaxed text-[#5C625A]">{question}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -133,9 +136,14 @@ export const Chat = () => {
               />
             ))}
             {loading && (
-              <div className="flex justify-start mb-4">
-                <div className="bg-[#F0EFEA] border border-[#E5E3DB] rounded-2xl rounded-tl-sm p-4">
-                  <Loader2 className="w-5 h-5 text-[#8A9188] animate-spin" />
+              <div className="flex justify-start mb-6 animate-in fade-in slide-in-from-left-2 duration-300">
+                <div className="bg-white border border-[#E5E3DB] rounded-2xl rounded-tl-sm px-6 py-4 flex items-center space-x-3 shadow-sm">
+                  <div className="flex space-x-1">
+                    <div className="w-1.5 h-1.5 bg-[#2D5A27] rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                    <div className="w-1.5 h-1.5 bg-[#2D5A27] rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                    <div className="w-1.5 h-1.5 bg-[#2D5A27] rounded-full animate-bounce"></div>
+                  </div>
+                  <span className="text-xs font-medium text-[#8A9188] italic">Advisor is thinking...</span>
                 </div>
               </div>
             )}
@@ -143,6 +151,34 @@ export const Chat = () => {
           </div>
         )}
       </div>
+
+      {/* Sensor Context Panel - Collapsible */}
+      {sensorData && (
+        <div className="bg-white border-t border-[#E5E3DB]">
+          <div className="max-w-3xl mx-auto">
+            <button
+              onClick={() => setIsSensorPanelOpen(!isSensorPanelOpen)}
+              className="w-full flex items-center justify-between py-2 px-6 text-[10px] uppercase tracking-widest font-bold text-[#8A9188] hover:bg-[#F9F8F6] transition-colors"
+            >
+              <div className="flex items-center space-x-2">
+                <Cpu className="w-3 h-3" />
+                <span>Live Sensor Context ({isSensorPanelOpen ? 'Visible' : 'Hidden'})</span>
+              </div>
+              {isSensorPanelOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
+            </button>
+            {isSensorPanelOpen && (
+              <div className="px-6 pb-4 grid grid-cols-4 md:grid-cols-7 gap-2 animate-in slide-in-from-bottom-2 duration-300">
+                {Object.entries(sensorData).filter(([k]) => ['N', 'P', 'K', 'temperature', 'humidity', 'ph', 'moisture'].includes(k)).map(([key, val]) => (
+                  <div key={key} className="bg-[#F9F8F6] rounded-md p-2 border border-[#E5E3DB]">
+                    <div className="text-[8px] uppercase text-[#8A9188] font-bold truncate">{key}</div>
+                    <div className="text-xs font-medium text-[#1A1D1A]">{Number(val).toFixed(1)}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Input Area */}
       <div className="border-t border-[#E5E3DB] bg-white p-6">

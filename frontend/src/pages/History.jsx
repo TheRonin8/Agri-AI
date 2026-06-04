@@ -67,7 +67,7 @@ export const History = () => {
   };
 
   return (
-    <div className="p-6 sm:p-8 lg:p-12" data-testid="history-page">
+    <div className="p-6 sm:p-8 lg:p-12 animate-in fade-in slide-in-from-bottom-4 duration-700" data-testid="history-page">
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center justify-between">
